@@ -1,0 +1,11 @@
+fastapi
+uvicorn[standard]
+pydantic
+torch
+torchvision
+transformers
+sentence-transformers
+pillow
+numpy
+scikit-learn
+python-dotenv
