@@ -1,147 +1,163 @@
 import Dashboard from "./Dashboard";
-import { useState, useEffect, useRef } from "react";
-import { BrowserMultiFormatReader } from "@zxing/browser";
+import StaffAdminDashboard from "./StaffAdminDashboard";
+import { useState, useEffect } from "react";
 import "./App.css";
 
 function App() {
   const [loggedIn, setLoggedIn] = useState(false);
   const [showLogin, setShowLogin] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
+  const [loginRole, setLoginRole] = useState("student");
+  const [loginError, setLoginError] = useState("");
 
-  const [scannerOpen, setScannerOpen] = useState(false);
-  const [barcodeCaptured, setBarcodeCaptured] = useState(false);
-  const [scanError, setScanError] = useState("");
+  const [waterLevel, setWaterLevel] = useState(5);
 
-  const videoRef = useRef(null);
-  const controlsRef = useRef(null);
+useEffect(() => {
+  const updateWaterLevel = () => {
+    const scrollableHeight =
+      document.documentElement.scrollHeight - window.innerHeight;
 
+    if (scrollableHeight <= 0) {
+      setWaterLevel(5);
+      return;
+    }
+
+    const scrollProgress = Math.min(
+      1,
+      Math.max(0, window.scrollY / scrollableHeight)
+    );
+
+    setWaterLevel(5 + scrollProgress * 95);
+  };
+
+  updateWaterLevel();
+
+  window.addEventListener("scroll", updateWaterLevel, {
+    passive: true
+  });
+
+  window.addEventListener("resize", updateWaterLevel);
+
+  return () => {
+    window.removeEventListener("scroll", updateWaterLevel);
+    window.removeEventListener("resize", updateWaterLevel);
+  };
+}, []);
   const [loginData, setLoginData] = useState({
+    usn: "",
     email: "",
     password: "",
-    barcode: "",
   });
 
   const handleChange = (e) => {
-    setLoginData({
-      ...loginData,
+    setLoginData((previous) => ({
+      ...previous,
       [e.target.name]: e.target.value,
-    });
+    }));
   };
 
-  // Start and stop the college ID barcode scanner
-  useEffect(() => {
-    if (!showLogin || !scannerOpen || !videoRef.current) {
-      return;
-    }
-
-    let active = true;
-    const reader = new BrowserMultiFormatReader();
-
-    setScanError("");
-
-    const startScanning = reader.decodeFromVideoDevice(
-      undefined,
-      videoRef.current,
-      (result, error, controls) => {
-        if (!active) {
-          controls?.stop();
-          return;
-        }
-
-        if (result) {
-          const barcodeNumber = result.getText();
-
-          setLoginData((previous) => ({
-            ...previous,
-            barcode: barcodeNumber,
-          }));
-
-          setBarcodeCaptured(true);
-          setScannerOpen(false);
-          setScanError("");
-
-          controls?.stop();
-        }
-      }
-    );
-
-    Promise.resolve(startScanning)
-      .then((controls) => {
-        if (active) {
-          controlsRef.current = controls;
-        } else {
-          controls.stop();
-        }
-      })
-      .catch(() => {
-        if (active) {
-          setScanError(
-            "Unable to access the camera. Please allow camera permission or enter the barcode manually."
-          );
-        }
-      });
-
-    return () => {
-      active = false;
-      controlsRef.current?.stop();
-      controlsRef.current = null;
-      reader.reset();
-    };
-  }, [showLogin, scannerOpen]);
+  const resetLoginData = () => {
+    setLoginData({
+      usn: "",
+      email: "",
+      password: "",
+    });
+    setLoginError("");
+    setShowPassword(false);
+  };
 
   const openLogin = () => {
+    setLoginRole("student");
+    resetLoginData();
     setShowLogin(true);
-    setScannerOpen(false);
-    setScanError("");
+  };
+
+  const openAdminLogin = () => {
+    setLoginRole("admin");
+    resetLoginData();
+    setShowLogin(true);
   };
 
   const closeLogin = () => {
-    setScannerOpen(false);
     setShowLogin(false);
-  };
-
-  const handleManualBarcode = () => {
-    if (loginData.barcode.trim().length < 3) {
-      setScanError("Please enter a valid barcode number.");
-      return;
-    }
-
-    setLoginData((previous) => ({
-      ...previous,
-      barcode: previous.barcode.trim(),
-    }));
-
-    setBarcodeCaptured(true);
-    setScanError("");
+    setLoginError("");
+    setShowPassword(false);
   };
 
   const handleLogin = (e) => {
     e.preventDefault();
+    setLoginError("");
 
-    if (!barcodeCaptured || !loginData.barcode) {
-      setScanError("Please scan your college ID barcode first.");
-      return;
+    if (loginRole === "student") {
+      if (!loginData.usn.trim()) {
+        setLoginError("Please enter your Student USN.");
+        return;
+      }
+
+      if (!loginData.email.trim()) {
+        setLoginError("Please enter your Student Email ID.");
+        return;
+      }
+
+      if (!loginData.password.trim()) {
+        setLoginError("Please enter your password.");
+        return;
+      }
+    } else {
+      if (!loginData.email.trim() || !loginData.password.trim()) {
+        setLoginError("Please enter your admin email and password.");
+        return;
+      }
     }
 
-    // DEMO LOGIN ONLY.
-    // Connect this to the backend for actual barcode and password verification.
+    // Frontend demonstration only.
+    // Actual credential verification will be handled by the backend.
+
     setLoggedIn(true);
-    closeLogin();
+    setShowLogin(false);
   };
 
   if (loggedIn) {
+    if (loginRole === "student") {
+      return (
+        <Dashboard
+          user={loginData.email}
+          studentId={loginData.usn}
+          onLogout={() => {
+            setLoggedIn(false);
+            resetLoginData();
+            setShowLogin(false);
+          }}
+        />
+      );
+    }
+
     return (
-      <Dashboard
-        user={loginData.email}
-        onLogout={() => setLoggedIn(false)}
+      <StaffAdminDashboard
+        onLogout={() => {
+          setLoggedIn(false);
+          resetLoginData();
+          setShowLogin(false);
+        }}
+        onBackHome={() => {
+          setLoggedIn(false);
+          resetLoginData();
+          setShowLogin(false);
+        }}
       />
     );
   }
-
   return (
-    <div className="app">
-      <nav className="navbar">
-        <a href="#" className="logo">
+  <div className="app">
+
+    <div
+      className="water-fill"
+      style={{ height: `${waterLevel}%` }}
+      aria-hidden="true"
+    />
+
+    <nav className="navbar">
+        <a href="#home" className="logo">
           <span className="logo-icon">T</span>
           TROVIO<span className="logo-dot">.</span>
         </a>
@@ -153,9 +169,18 @@ function App() {
           <a href="#about">About</a>
         </div>
 
-        <button className="login-btn" onClick={openLogin}>
-          Student Login ↗
-        </button>
+        <div className="portal-buttons">
+          <button className="login-btn" onClick={openLogin}>
+            Student Login ↗
+          </button>
+
+          <button
+            className="login-btn admin-nav-btn"
+            onClick={openAdminLogin}
+          >
+            Admin Portal ↗
+          </button>
+        </div>
       </nav>
 
       <main>
@@ -266,8 +291,8 @@ function App() {
               <div className="step-icon">🔐</div>
               <h3>Verify your identity</h3>
               <p>
-                Access the platform using your student credentials and
-                college ID barcode.
+                Access the platform using your student USN and
+                registered college email credentials.
               </p>
             </article>
 
@@ -319,7 +344,7 @@ function App() {
             <div className="feature-item">
               <span>01</span>
               <div>
-                <h3>College ID Verification</h3>
+                <h3>Student Identity Verification</h3>
                 <p>Student identity-based access and verification.</p>
               </div>
               <b>↗</b>
@@ -381,177 +406,109 @@ function App() {
             className="login-modal"
             onClick={(e) => e.stopPropagation()}
           >
-            <button className="close-btn" onClick={closeLogin}>
+            <button
+              type="button"
+              className="close-btn"
+              onClick={closeLogin}
+            >
               ×
             </button>
 
             <div className="modal-logo">T</div>
 
             <span className="eyebrow">WELCOME TO TROVIO</span>
-            <h2>Student Login</h2>
-            <p>Verify your college identity before signing in.</p>
+
+            <h2>
+              {loginRole === "student" ? "Student Login" : "Admin Portal"}
+            </h2>
+
+            <p>
+              {loginRole === "student"
+                ? "Enter your student credentials to continue."
+                : "Sign in with your administrator credentials to continue."}
+            </p>
 
             <form onSubmit={handleLogin}>
-              {/* STEP 1: BARCODE SCANNING */}
-              <div className="barcode-section">
-                <div className="barcode-heading">
-                  <span className="step-number">01</span>
-                  <div>
-                    <h3>Scan College ID Barcode</h3>
-                    <p>Scan your physical college ID before login.</p>
-                  </div>
-                </div>
-
-                {!barcodeCaptured && !scannerOpen && (
-                  <button
-                    type="button"
-                    className="scan-barcode-btn"
-                    onClick={() => {
-                      setScanError("");
-                      setScannerOpen(true);
-                    }}
-                  >
-                    <span>▦</span> Open Camera & Scan Barcode
-                  </button>
-                )}
-
-                {scannerOpen && (
-                  <div className="scanner-container">
-                    <div className="scanner-title">
-                      Position your barcode inside the camera frame
-                    </div>
-
-                    <video
-                      ref={videoRef}
-                      className="barcode-video"
-                      autoPlay
-                      muted
-                      playsInline
-                    />
-
-                    <div className="scanner-frame">
-                      <span></span>
-                    </div>
-
-                    <button
-                      type="button"
-                      className="cancel-scan-btn"
-                      onClick={() => setScannerOpen(false)}
-                    >
-                      Cancel Scanning
-                    </button>
-                  </div>
-                )}
-
-                {barcodeCaptured && (
-                  <div className="barcode-success">
-                    <span className="success-icon">✓</span>
-                    <div>
-                      <strong>Barcode captured successfully</strong>
-                      <p>{loginData.barcode}</p>
-                    </div>
-
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setBarcodeCaptured(false);
-                        setLoginData((previous) => ({
-                          ...previous,
-                          barcode: "",
-                        }));
-                        setScannerOpen(true);
-                      }}
-                    >
-                      Scan Again
-                    </button>
-                  </div>
-                )}
-
-                {/* Manual fallback */}
-                {!scannerOpen && !barcodeCaptured && (
-                  <div className="manual-barcode">
-                    <label>Camera not working? Enter barcode manually.</label>
+              {loginRole === "student" && (
+                <>
+                  <div className="credentials-section">
+                    <label htmlFor="student-usn">Student USN</label>
 
                     <input
+                      id="student-usn"
                       type="text"
-                      name="barcode"
-                      placeholder="Enter barcode number"
-                      value={loginData.barcode}
+                      name="usn"
+                      placeholder="Enter your Student USN"
+                      value={loginData.usn}
                       onChange={handleChange}
+                      autoComplete="username"
+                      required
                     />
-
-                    <button
-                      type="button"
-                      onClick={handleManualBarcode}
-                    >
-                      Continue with Barcode
-                    </button>
                   </div>
-                )}
+                </>
+              )}
 
-                {scanError && (
-                  <p className="scan-error">{scanError}</p>
-                )}
-              </div>
+              <div className="credentials-section">
+                <label htmlFor="login-email">
+                  {loginRole === "student"
+                    ? "Student Email ID"
+                    : "Admin Email ID"}
+                </label>
 
-              {/* STEP 2: LOGIN CREDENTIALS */}
-              {barcodeCaptured && !scannerOpen && (
-                <div className="credentials-section">
-                  <div className="barcode-heading">
-                    <span className="step-number">02</span>
-                    <div>
-                      <h3>Enter Student Credentials</h3>
-                      <p>Continue using your student account.</p>
-                    </div>
-                  </div>
+                <input
+                  id="login-email"
+                  type="email"
+                  name="email"
+                  placeholder={
+                    loginRole === "student"
+                      ? "Enter your student email ID"
+                      : "Enter your admin email ID"
+                  }
+                  value={loginData.email}
+                  onChange={handleChange}
+                  autoComplete="email"
+                  required
+                />
 
-                  <label>Student Email ID</label>
+                <label htmlFor="login-password">Password</label>
+
+                <div className="password-field">
                   <input
-                    type="email"
-                    name="email"
-                    placeholder="Enter your student email ID"
-                    value={loginData.email}
+                    id="login-password"
+                    type={showPassword ? "text" : "password"}
+                    name="password"
+                    placeholder="Enter your password"
+                    value={loginData.password}
                     onChange={handleChange}
+                    autoComplete="current-password"
                     required
                   />
 
-                  <label>Password</label>
-
-                  <div className="password-field">
-                    <input
-                      type={showPassword ? "text" : "password"}
-                      name="password"
-                      placeholder="Enter your password"
-                      value={loginData.password}
-                      onChange={handleChange}
-                      required
-                    />
-
-                    <button
-                      type="button"
-                      onClick={() => setShowPassword(!showPassword)}
-                    >
-                      {showPassword ? "Hide" : "Show"}
-                    </button>
-                  </div>
-
                   <button
-                    className="primary-btn submit-btn"
-                    type="submit"
+                    type="button"
+                    onClick={() =>
+                      setShowPassword((previous) => !previous)
+                    }
                   >
-                    Verify & Login →
+                    {showPassword ? "Hide" : "Show"}
                   </button>
                 </div>
+              </div>
+
+              {loginError && (
+                <p className="login-error">{loginError}</p>
               )}
+
+              <button
+                className="primary-btn submit-btn"
+                type="submit"
+              >
+                {loginRole === "student" ? "Student Login →" : "Admin Login →"}
+              </button>
             </form>
 
             <small className="privacy-note">
               🔒 Your campus identity is important to us.
-            </small>
-
-            <small className="login-demo-note">
-              Prototype: actual barcode, email and password verification
-              requires backend integration.
             </small>
           </div>
         </div>

@@ -35,6 +35,8 @@ a {
   color: inherit;
 }
 
+/* NAVIGATION */
+
 .navbar {
   height: 82px;
   display: flex;
@@ -94,6 +96,19 @@ a {
   background: #4030c4;
   transform: translateY(-2px);
 }
+
+.portal-buttons {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.admin-nav-btn {
+  background: #172554;
+  color: white;
+}
+
+/* HERO */
 
 .hero {
   min-height: 590px;
@@ -171,6 +186,8 @@ a {
 .trust-line span {
   color: #6550e9;
 }
+
+/* HERO ILLUSTRATION */
 
 .hero-visual {
   position: relative;
@@ -299,6 +316,8 @@ a {
   color: #858ba0;
 }
 
+/* STATS */
+
 .stats {
   padding: 35px 9%;
   background: white;
@@ -319,6 +338,8 @@ a {
   color: #777f91;
   margin-top: 7px;
 }
+
+/* HOW IT WORKS */
 
 .section {
   padding: 95px 9%;
@@ -383,6 +404,8 @@ a {
   line-height: 1.8;
 }
 
+/* FEATURES */
+
 .feature-section {
   padding: 90px 10%;
   display: grid;
@@ -439,6 +462,8 @@ a {
   color: #6250e6;
 }
 
+/* CTA AND FOOTER */
+
 .cta {
   text-align: center;
   padding: 85px 20px;
@@ -483,6 +508,8 @@ footer p, footer > span {
   font-size: 11px;
   color: #858b9d;
 }
+
+/* LOGIN MODAL */
 
 .modal-overlay {
   position: fixed;
@@ -530,14 +557,20 @@ footer p, footer > span {
   margin: 8px 0 25px;
 }
 
-.login-modal form label {
-  display: block;
-  font-size: 12px;
-  font-weight: 700;
-  margin: 17px 0 8px;
+.credentials-section {
+  margin-top: 22px;
+  text-align: left;
 }
 
-.login-modal input {
+.credentials-section label {
+  display: block;
+  margin: 15px 0 8px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #303c50;
+}
+
+.credentials-section input {
   width: 100%;
   border: 1px solid #e0e3ed;
   background: #fafbff;
@@ -547,7 +580,7 @@ footer p, footer > span {
   font-size: 12px;
 }
 
-.login-modal input:focus {
+.credentials-section input:focus {
   border-color: #6550e9;
 }
 
@@ -575,6 +608,15 @@ footer p, footer > span {
   margin-top: 25px;
 }
 
+.login-error {
+  color: #d83c3c;
+  background: #fff0f0;
+  padding: 10px;
+  border-radius: 8px;
+  font-size: 12px;
+  margin-top: 15px;
+}
+
 .privacy-note {
   display: block;
   text-align: center;
@@ -583,107 +625,8 @@ footer p, footer > span {
   margin-top: 20px;
 }
 
-@media (max-width: 900px) {
-  .navbar {
-    padding: 0 5%;
-  }
+/* DASHBOARD */
 
-  .nav-links {
-    gap: 15px;
-  }
-
-  .hero {
-    padding: 65px 6%;
-    grid-template-columns: 1fr;
-  }
-
-  .hero-visual {
-    min-height: 430px;
-  }
-
-  .steps-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .feature-section {
-    grid-template-columns: 1fr;
-    gap: 35px;
-  }
-}
-
-@media (max-width: 600px) {
-  .navbar {
-    height: auto;
-    min-height: 75px;
-    flex-wrap: wrap;
-    gap: 12px;
-    padding: 15px 5%;
-  }
-
-  .nav-links {
-    order: 3;
-    width: 100%;
-    justify-content: space-between;
-    gap: 8px;
-    font-size: 11px;
-  }
-
-  .login-btn {
-    padding: 10px 13px;
-    font-size: 11px;
-  }
-
-  .hero {
-    padding: 60px 7%;
-  }
-
-  .hero h1 {
-    font-size: 41px;
-  }
-
-  .hero-actions {
-    gap: 15px;
-    flex-wrap: wrap;
-  }
-
-  .hero-visual {
-    transform: scale(.85);
-    margin: -20px -20px;
-  }
-
-  .stats {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .section {
-    padding: 65px 7%;
-  }
-
-  .section-heading h2, .feature-copy h2 {
-    font-size: 29px;
-  }
-
-  .steps-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .feature-section {
-    padding: 65px 7%;
-  }
-
-  .cta h2 {
-    font-size: 29px;
-  }
-
-  footer {
-    flex-direction: column;
-    text-align: center;
-  }
-
-  .login-modal {
-    padding: 27px 22px;
-  }
-}
 .dashboard-layout {
   min-height: 100vh;
   display: flex;
@@ -875,7 +818,9 @@ footer p, footer > span {
   font-weight: 700;
 }
 
-.report-form input, .report-form select, .report-form textarea {
+.report-form input,
+.report-form select,
+.report-form textarea {
   padding: 13px;
   border: 1px solid #dfe7df;
   border-radius: 8px;
@@ -979,7 +924,37 @@ footer p, footer > span {
   margin-top: 8px;
 }
 
-@media(max-width: 850px) {
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 900px) {
+  .navbar {
+    padding: 0 5%;
+  }
+
+  .nav-links {
+    gap: 15px;
+  }
+
+  .hero {
+    padding: 65px 6%;
+    grid-template-columns: 1fr;
+  }
+
+  .hero-visual {
+    min-height: 430px;
+  }
+
+  .steps-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .feature-section {
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+}
+
+@media (max-width: 850px) {
   .dashboard-layout {
     display: block;
   }
@@ -1010,7 +985,85 @@ footer p, footer > span {
   }
 }
 
-@media(max-width: 500px) {
+@media (max-width: 600px) {
+  .navbar {
+    height: auto;
+    min-height: 75px;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 15px 5%;
+  }
+
+  .nav-links {
+    order: 3;
+    width: 100%;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 11px;
+  }
+
+  .portal-buttons {
+    gap: 5px;
+  }
+
+  .portal-buttons button {
+    font-size: 11px;
+    padding: 9px;
+  }
+
+  .hero {
+    padding: 60px 7%;
+  }
+
+  .hero h1 {
+    font-size: 41px;
+  }
+
+  .hero-actions {
+    gap: 15px;
+    flex-wrap: wrap;
+  }
+
+  .hero-visual {
+    transform: scale(.85);
+    margin: -20px -20px;
+  }
+
+  .stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .section {
+    padding: 65px 7%;
+  }
+
+  .section-heading h2, .feature-copy h2 {
+    font-size: 29px;
+  }
+
+  .steps-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .feature-section {
+    padding: 65px 7%;
+  }
+
+  .cta h2 {
+    font-size: 29px;
+  }
+
+  footer {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .login-modal {
+    padding: 27px 22px;
+  }
+}
+
+@media (max-width: 500px) {
   .dash-main {
     padding: 20px 4%;
   }
@@ -1031,223 +1084,6 @@ footer p, footer > span {
     padding: 15px;
   }
 }
-/* TROVIO BARCODE LOGIN */
-
-.barcode-section,
-.credentials-section {
-  margin-top: 22px;
-  text-align: left;
-}
-
-.barcode-heading {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 16px;
-}
-
-.barcode-heading h3 {
-  margin: 0 0 5px;
-  font-size: 15px;
-  color: #202b40;
-}
-
-.barcode-heading p {
-  margin: 0;
-  font-size: 12px;
-  color: #788397;
-}
-
-.step-number {
-  width: 34px;
-  height: 34px;
-  flex-shrink: 0;
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-  background: #e7efff;
-  color: #3476ce;
-  font-weight: 700;
-}
-
-.scan-barcode-btn {
-  width: 100%;
-  padding: 15px;
-  border: 1px dashed #5689d2;
-  border-radius: 12px;
-  background: #f1f6ff;
-  color: #2866bd;
-  font-weight: 700;
-  cursor: pointer;
-  font-size: 14px;
-}
-
-.scan-barcode-btn span {
-  font-size: 20px;
-  margin-right: 8px;
-}
-
-.scanner-container {
-  position: relative;
-  overflow: hidden;
-  padding: 12px;
-  border-radius: 14px;
-  background: #101827;
-  text-align: center;
-}
-
-.scanner-title {
-  color: white;
-  font-size: 12px;
-  margin-bottom: 12px;
-}
-
-.barcode-video {
-  display: block;
-  width: 100%;
-  max-height: 240px;
-  object-fit: cover;
-  border-radius: 8px;
-  background: #000;
-}
-
-.scanner-frame {
-  position: absolute;
-  top: 48%;
-  left: 12%;
-  width: 76%;
-  height: 65px;
-  transform: translateY(-50%);
-  border: 2px solid #53d89a;
-  border-radius: 8px;
-  pointer-events: none;
-}
-
-.scanner-frame span {
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 50%;
-  height: 1px;
-  background: #53d89a;
-}
-
-.cancel-scan-btn {
-  margin-top: 12px;
-  padding: 9px 18px;
-  border: none;
-  border-radius: 8px;
-  background: #ffffff;
-  color: #26334a;
-  cursor: pointer;
-}
-
-.barcode-success {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 13px;
-  border-radius: 12px;
-  background: #eaf8f0;
-  margin-bottom: 16px;
-  flex-wrap: wrap;
-}
-
-.success-icon {
-  width: 28px;
-  height: 28px;
-  display: grid;
-  place-items: center;
-  background: #269b60;
-  color: white;
-  border-radius: 50%;
-}
-
-.barcode-success div {
-  flex: 1;
-  min-width: 130px;
-}
-
-.barcode-success strong {
-  color: #187448;
-  font-size: 12px;
-}
-
-.barcode-success p {
-  margin: 4px 0 0;
-  font-size: 13px;
-  color: #23583e;
-  overflow-wrap: anywhere;
-}
-
-.barcode-success button,
-.manual-barcode button {
-  padding: 8px 12px;
-  border: none;
-  border-radius: 7px;
-  background: #dceaff;
-  color: #245da8;
-  cursor: pointer;
-  font-size: 12px;
-  font-weight: 600;
-}
-
-.manual-barcode {
-  margin-top: 14px;
-}
-
-.manual-barcode label {
-  display: block;
-  font-size: 12px;
-  margin-bottom: 8px;
-  color: #657186;
-}
-
-.manual-barcode input {
-  width: 100%;
-  box-sizing: border-box;
-  margin-bottom: 9px;
-}
-
-.manual-barcode button {
-  width: 100%;
-  padding: 11px;
-}
-
-.scan-error {
-  color: #d83c3c;
-  background: #fff0f0;
-  padding: 10px;
-  border-radius: 8px;
-  font-size: 12px;
-}
-
-.credentials-section {
-  border-top: 1px solid #e8ebf1;
-  padding-top: 18px;
-}
-
-.credentials-section > label {
-  display: block;
-  margin: 13px 0 7px;
-  font-size: 13px;
-  font-weight: 600;
-  color: #303c50;
-}
-
-.credentials-section > input {
-  width: 100%;
-  box-sizing: border-box;
-}
-
-.login-demo-note {
-  display: block;
-  margin-top: 12px;
-  color: #8a7180;
-  font-size: 10px;
-  line-height: 1.5;
-  text-align: center;
-}
 
 @media (max-width: 480px) {
   .login-modal {
@@ -1256,8 +1092,1865 @@ footer p, footer > span {
     overflow-y: auto;
     box-sizing: border-box;
   }
+}
 
-  .barcode-success {
-    align-items: flex-start;
+@media (max-width: 768px) {
+  .portal-buttons {
+    gap: 5px;
   }
+
+  .portal-buttons button {
+    font-size: 11px;
+    padding: 9px;
+  }
+}
+/* =========================================
+   TROVIO - DEEP OCEAN WATER EFFECT
+   ========================================= */
+
+.water-fill {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 5%;
+  z-index: 0;
+  pointer-events: none;
+  overflow: visible;
+
+  background:
+    radial-gradient(
+      ellipse at 25% 20%,
+      rgba(0, 220, 190, 0.28),
+      transparent 48%
+    ),
+    linear-gradient(
+      115deg,
+      #006b70 0%,
+      #007f91 28%,
+      #0759a8 65%,
+      #373b91 100%
+    );
+
+  box-shadow:
+    0 -18px 55px rgba(0, 115, 150, 0.32),
+    inset 0 18px 35px rgba(255, 255, 255, 0.10);
+
+  transition: height 0.12s linear;
+}
+
+/* Main deep wave */
+.water-fill::before {
+  content: "";
+  position: absolute;
+  left: -50%;
+  top: -105px;
+  width: 200%;
+  height: 190px;
+
+  background: linear-gradient(
+    90deg,
+    #00a99d,
+    #087fba,
+    #174f9e,
+    #5145a8,
+    #008e9d
+  );
+
+  clip-path: polygon(
+    0% 48%,
+    8% 35%,
+    16% 18%,
+    24% 12%,
+    32% 27%,
+    40% 55%,
+    48% 76%,
+    56% 85%,
+    64% 68%,
+    72% 40%,
+    80% 20%,
+    88% 25%,
+    96% 48%,
+    100% 55%,
+    100% 100%,
+    0% 100%
+  );
+
+  filter: drop-shadow(0 -8px 12px rgba(0, 210, 205, 0.35));
+
+  animation: trovioDeepWave 2.4s ease-in-out infinite alternate;
+}
+
+/* Second wave layer */
+.water-fill::after {
+  content: "";
+  position: absolute;
+  left: -50%;
+  top: -72px;
+  width: 200%;
+  height: 165px;
+
+  background: linear-gradient(
+    90deg,
+    rgba(0, 220, 190, 0.85),
+    rgba(0, 115, 190, 0.9),
+    rgba(91, 65, 180, 0.88),
+    rgba(0, 180, 180, 0.9)
+  );
+
+  clip-path: polygon(
+    0% 55%,
+    10% 72%,
+    20% 80%,
+    30% 65%,
+    40% 35%,
+    50% 15%,
+    60% 20%,
+    70% 45%,
+    80% 72%,
+    90% 78%,
+    100% 55%,
+    100% 100%,
+    0% 100%
+  );
+
+  animation: trovioSecondWave 1.9s ease-in-out infinite alternate;
+}
+
+/* Big up-and-down movement */
+@keyframes trovioDeepWave {
+  0% {
+    transform: translateX(-7%) translateY(18px);
+  }
+
+  50% {
+    transform: translateX(0%) translateY(-28px);
+  }
+
+  100% {
+    transform: translateX(7%) translateY(22px);
+  }
+}
+
+/* Faster movement for the front wave */
+@keyframes trovioSecondWave {
+  0% {
+    transform: translateX(8%) translateY(22px);
+  }
+
+  50% {
+    transform: translateX(-3%) translateY(-24px);
+  }
+
+  100% {
+    transform: translateX(-10%) translateY(18px);
+  }
+}
+
+/* Keep landing page content above the water */
+.app > .navbar,
+.app > main,
+.app > footer {
+  position: relative;
+  z-index: 1;
+}
+
+/* Keep login modal above everything */
+.app .modal-overlay {
+  z-index: 10;
+}
+
+/* Respect reduced-motion settings */
+@media (prefers-reduced-motion: reduce) {
+  .water-fill::before,
+  .water-fill::after {
+    animation: none;
+  }
+}
+/* =========================================
+   TROVIO - WATER VISIBLE THROUGHOUT LANDING PAGE
+   ========================================= */
+
+/* Water layer covers the complete screen */
+.app {
+  position: relative;
+  isolation: isolate;
+}
+
+.water-fill {
+  position: fixed !important;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  z-index: 0 !important;
+  pointer-events: none;
+  overflow: visible;
+}
+
+/* Make landing page sections transparent
+   so the water remains visible behind them */
+.app > main,
+.app .hero,
+.app .stats,
+.app .section,
+.app .feature-section,
+.app .cta,
+.app > footer {
+  background-color: transparent !important;
+  background-image: none !important;
+}
+
+/* Keep content above the water */
+.app > .navbar,
+.app > main,
+.app > footer {
+  position: relative;
+  z-index: 1;
+}
+
+/* Preserve the glass appearance of navigation */
+.app > .navbar {
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(12px);
+}
+
+/* Keep login modal above the water */
+.app .modal-overlay {
+  z-index: 10;
+}
+/* =========================================
+   TROVIO - READABLE OCEAN WATER THEME
+   ========================================= */
+
+/* Richer water, but less visually heavy */
+.water-fill {
+  background:
+    linear-gradient(
+      115deg,
+      rgba(0, 112, 125, 0.78),
+      rgba(0, 125, 165, 0.76),
+      rgba(35, 91, 165, 0.78),
+      rgba(75, 75, 155, 0.75)
+    ) !important;
+}
+
+/* Make the moving waves slightly transparent */
+.water-fill::before {
+  opacity: 0.72;
+}
+
+.water-fill::after {
+  opacity: 0.58;
+}
+
+/* Keep text areas readable */
+.app .hero,
+.app .stats,
+.app .section,
+.app .feature-section,
+.app .cta {
+  color: #20243b;
+  position: relative;
+  z-index: 1;
+}
+
+/* Give cards a clean readable surface */
+.app .step-card,
+.app .feature-list,
+.app .floating-card {
+  background: rgba(255, 255, 255, 0.90);
+  color: #252943;
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+}
+
+/* Make headings darker and clearer */
+.app .hero h1,
+.app .section h2,
+.app .feature-section h2,
+.app .cta h2 {
+  color: #20243b;
+}
+
+/* Keep paragraph text readable */
+.app .hero p,
+.app .section p,
+.app .feature-section p,
+.app .cta p {
+  color: #414761;
+}
+
+/* Navigation stays readable */
+.app > .navbar {
+  background: rgba(255, 255, 255, 0.92);
+  color: #20243b;
+}
+/* =====================================
+   TROVIO - CINEMATIC HERO ENTRANCE
+   ===================================== */
+
+.app .hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+/* Moving aurora glow */
+.app .hero::before {
+  content: "";
+  position: absolute;
+  inset: -25%;
+  z-index: 0;
+  pointer-events: none;
+
+  background:
+    radial-gradient(
+      ellipse at 20% 35%,
+      rgba(0, 220, 190, 0.30),
+      transparent 35%
+    ),
+    radial-gradient(
+      ellipse at 75% 25%,
+      rgba(70, 110, 255, 0.25),
+      transparent 38%
+    ),
+    radial-gradient(
+      ellipse at 55% 85%,
+      rgba(155, 85, 220, 0.20),
+      transparent 38%
+    );
+
+  filter: blur(35px);
+  animation: trovioAurora 9s ease-in-out infinite alternate;
+}
+
+/* Floating light particles */
+.app .hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+
+  background-image:
+    radial-gradient(circle, rgba(0, 180, 190, 0.75) 2px, transparent 3px),
+    radial-gradient(circle, rgba(90, 120, 255, 0.65) 2px, transparent 3px),
+    radial-gradient(circle, rgba(160, 100, 230, 0.65) 2px, transparent 3px);
+
+  background-size: 170px 170px, 230px 230px, 290px 290px;
+  background-position: 20px 30px, 90px 120px, 150px 60px;
+
+  opacity: 0.45;
+  animation: trovioParticles 16s linear infinite;
+}
+
+/* Keep hero content above the decoration */
+.app .hero > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Heading entrance */
+.app .hero h1 {
+  animation: trovioHeadingIn 1s ease-out both;
+}
+
+/* Description entrance */
+.app .hero p {
+  animation: trovioTextIn 1.3s ease-out both;
+}
+
+/* Aurora movement */
+@keyframes trovioAurora {
+  0% {
+    transform: translate(-3%, 2%) scale(0.95);
+  }
+  50% {
+    transform: translate(3%, -2%) scale(1.08);
+  }
+  100% {
+    transform: translate(-2%, 3%) scale(1);
+  }
+}
+
+/* Particle movement */
+@keyframes trovioParticles {
+  from {
+    background-position:
+      20px 30px,
+      90px 120px,
+      150px 60px;
+  }
+  to {
+    background-position:
+      20px -250px,
+      90px -130px,
+      150px -340px;
+  }
+}
+
+/* Text entrance */
+@keyframes trovioHeadingIn {
+  from {
+    opacity: 0;
+    transform: translateY(35px);
+    filter: blur(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+@keyframes trovioTextIn {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .app .hero::before,
+  .app .hero::after,
+  .app .hero h1,
+  .app .hero p {
+    animation: none;
+  }
+}
+/* ==========================================
+   TROVIO - FUTURISTIC WOW EFFECTS
+   ========================================== */
+
+/* Glowing animated heading */
+.app .hero h1 {
+  text-shadow:
+    0 0 12px rgba(0, 180, 190, 0.18),
+    0 0 28px rgba(65, 105, 225, 0.18);
+  animation:
+    trovioHeadingIn 1s ease-out both,
+    trovioHeadingGlow 4s ease-in-out 1s infinite alternate;
+}
+
+/* Animated glowing buttons */
+.app .hero button,
+.app .hero a {
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform 0.35s ease,
+    box-shadow 0.35s ease,
+    border-color 0.35s ease;
+}
+
+.app .hero button:hover,
+.app .hero a:hover {
+  transform: translateY(-5px) scale(1.035);
+  box-shadow:
+    0 0 14px rgba(0, 210, 200, 0.45),
+    0 0 32px rgba(55, 105, 220, 0.30);
+}
+
+/* Light sweep across buttons */
+.app .hero button::after,
+.app .hero a::after {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -100%;
+  width: 45%;
+  height: 200%;
+  transform: rotate(25deg);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.48),
+    transparent
+  );
+  transition: left 0.7s ease;
+  pointer-events: none;
+}
+
+.app .hero button:hover::after,
+.app .hero a:hover::after {
+  left: 150%;
+}
+
+/* Floating glass cards */
+.app .hero .floating-card {
+  animation: trovioCardFloat 5s ease-in-out infinite;
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  box-shadow:
+    0 12px 35px rgba(20, 70, 120, 0.12),
+    0 0 22px rgba(0, 190, 190, 0.10);
+  backdrop-filter: blur(18px);
+}
+
+@keyframes trovioCardFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+/* Gentle heading glow */
+@keyframes trovioHeadingGlow {
+  from {
+    text-shadow:
+      0 0 10px rgba(0, 180, 190, 0.15);
+  }
+  to {
+    text-shadow:
+      0 0 18px rgba(0, 190, 200, 0.32),
+      0 0 34px rgba(85, 100, 230, 0.22);
+  }
+}
+
+/* Moving background light */
+.app .hero {
+  background-image:
+    radial-gradient(
+      ellipse at 15% 20%,
+      rgba(0, 190, 190, 0.12),
+      transparent 35%
+    ),
+    radial-gradient(
+      ellipse at 85% 70%,
+      rgba(100, 90, 220, 0.12),
+      transparent 38%
+    );
+  background-size: 150% 150%;
+  animation: trovioHeroLight 12s ease-in-out infinite alternate;
+}
+
+@keyframes trovioHeroLight {
+  from {
+    background-position: 0% 20%;
+  }
+  to {
+    background-position: 100% 80%;
+  }
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .app .hero h1,
+  .app .hero .floating-card,
+  .app .hero {
+    animation: none !important;
+  }
+}
+/* ==========================================
+   TROVIO - PREMIUM HOLOGRAPHIC HERO EFFECT
+   ========================================== */
+
+.app .hero-visual {
+  position: relative;
+  isolation: isolate;
+  overflow: visible;
+}
+
+/* Glowing orbit ring 1 */
+.app .hero-visual::before {
+  content: "";
+  position: absolute;
+  width: 390px;
+  height: 390px;
+  max-width: 90%;
+  aspect-ratio: 1;
+  left: 50%;
+  top: 42%;
+  transform: translate(-50%, -50%);
+  border: 2px solid rgba(0, 180, 195, 0.42);
+  border-radius: 50%;
+  box-shadow:
+    0 0 18px rgba(0, 205, 200, 0.35),
+    inset 0 0 20px rgba(0, 145, 190, 0.16);
+  animation: trovioOrbitOne 9s linear infinite;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Glowing orbit ring 2 */
+.app .hero-visual::after {
+  content: "";
+  position: absolute;
+  width: 320px;
+  height: 320px;
+  max-width: 75%;
+  left: 50%;
+  top: 42%;
+  transform: translate(-50%, -50%);
+  border: 2px dashed rgba(100, 90, 220, 0.55);
+  border-radius: 50%;
+  box-shadow: 0 0 22px rgba(95, 100, 230, 0.2);
+  animation: trovioOrbitTwo 13s linear infinite reverse;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Main illustration gets a glowing aura */
+.app .main-illustration {
+  position: relative;
+  z-index: 2;
+  animation: trovioIllustrationFloat 4s ease-in-out infinite;
+  filter: drop-shadow(0 12px 25px rgba(0, 130, 160, 0.22));
+}
+
+/* Scanning light around the illustration */
+.app .illustration-circle {
+  position: relative;
+  overflow: hidden;
+  box-shadow:
+    0 0 25px rgba(0, 190, 190, 0.25),
+    0 0 60px rgba(65, 100, 220, 0.15);
+}
+
+.app .illustration-circle::after {
+  content: "";
+  position: absolute;
+  inset: -100% 0;
+  background: linear-gradient(
+    180deg,
+    transparent 40%,
+    rgba(255, 255, 255, 0.65) 50%,
+    transparent 60%
+  );
+  animation: trovioScan 3.5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* Floating lost and found cards */
+.app .hero-visual .card-one {
+  animation: trovioCardOne 4s ease-in-out infinite;
+  z-index: 3;
+}
+
+.app .hero-visual .card-two {
+  animation: trovioCardTwo 4.5s ease-in-out infinite;
+  animation-delay: 0.5s;
+  z-index: 3;
+}
+
+/* Glowing background */
+.app .hero-visual .visual-glow {
+  animation: trovioGlowPulse 3s ease-in-out infinite alternate;
+}
+
+/* Smart match badge */
+.app .hero-visual .match-badge {
+  animation: trovioBadgePulse 2.5s ease-in-out infinite;
+  z-index: 4;
+}
+
+/* Announcement badge */
+.app .hero .announcement {
+  animation: trovioAnnouncement 3s ease-in-out infinite;
+  box-shadow: 0 0 18px rgba(0, 170, 180, 0.15);
+}
+
+/* Hero buttons */
+.app .hero .primary-btn,
+.app .hero .secondary-btn {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.app .hero .primary-btn:hover,
+.app .hero .secondary-btn:hover {
+  transform: translateY(-5px);
+  box-shadow:
+    0 8px 25px rgba(0, 140, 170, 0.25),
+    0 0 20px rgba(70, 100, 220, 0.16);
+}
+
+/* Animations */
+@keyframes trovioOrbitOne {
+  from { transform: translate(-50%, -50%) rotate(0deg); }
+  to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+@keyframes trovioOrbitTwo {
+  from { transform: translate(-50%, -50%) rotate(0deg) scale(0.95); }
+  to { transform: translate(-50%, -50%) rotate(360deg) scale(0.95); }
+}
+
+@keyframes trovioIllustrationFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+@keyframes trovioScan {
+  0% { transform: translateY(-40%); }
+  100% { transform: translateY(140%); }
+}
+
+@keyframes trovioCardOne {
+  0%, 100% { transform: translateY(0) rotate(-1deg); }
+  50% { transform: translateY(-13px) rotate(1deg); }
+}
+
+@keyframes trovioCardTwo {
+  0%, 100% { transform: translateY(0) rotate(1deg); }
+  50% { transform: translateY(12px) rotate(-1deg); }
+}
+
+@keyframes trovioGlowPulse {
+  from {
+    opacity: 0.55;
+    transform: scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}
+
+@keyframes trovioBadgePulse {
+  0%, 100% {
+    box-shadow: 0 0 8px rgba(0, 190, 190, 0.15);
+  }
+  50% {
+    box-shadow: 0 0 25px rgba(0, 190, 190, 0.5);
+  }
+}
+
+@keyframes trovioAnnouncement {
+  0%, 100% { border-color: rgba(0, 160, 180, 0.2); }
+  50% { border-color: rgba(0, 160, 180, 0.7); }
+}
+
+/* Mobile sizing */
+@media (max-width: 600px) {
+  .app .hero-visual::before {
+    width: 290px;
+  }
+
+  .app .hero-visual::after {
+    width: 235px;
+  }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .app .hero-visual::before,
+  .app .hero-visual::after,
+  .app .main-illustration,
+  .app .hero-visual .card-one,
+  .app .hero-visual .card-two,
+  .app .hero-visual .visual-glow,
+  .app .hero-visual .match-badge,
+  .app .hero .announcement {
+    animation: none !important;
+  }
+
+  .app .illustration-circle::after {
+    display: none;
+  }
+}
+/* ==========================================
+   TROVIO - APPLE CRYSTAL LIQUID GLASS
+   ========================================== */
+
+/* Main glass surfaces */
+.app .navbar,
+.app .floating-card,
+.app .step-card,
+.app .feature-list,
+.app .visual-caption,
+.app .match-badge,
+.app .announcement {
+  position: relative;
+  isolation: isolate;
+
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.72),
+    rgba(255, 255, 255, 0.34) 45%,
+    rgba(235, 250, 255, 0.48)
+  ) !important;
+
+  backdrop-filter: blur(22px) saturate(180%);
+  -webkit-backdrop-filter: blur(22px) saturate(180%);
+
+  border: 1px solid rgba(255, 255, 255, 0.78);
+
+  box-shadow:
+    0 8px 30px rgba(35, 65, 100, 0.09),
+    inset 0 1px 1px rgba(255, 255, 255, 0.95),
+    inset 0 -1px 1px rgba(160, 200, 220, 0.18);
+}
+
+/* Glossy light reflection */
+.app .floating-card::before,
+.app .step-card::before,
+.app .feature-list::before,
+.app .visual-caption::before,
+.app .match-badge::before,
+.app .announcement::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+
+  background: linear-gradient(
+    125deg,
+    rgba(255, 255, 255, 0.65),
+    transparent 35%,
+    transparent 70%,
+    rgba(255, 255, 255, 0.18)
+  );
+
+  opacity: 0.8;
+  z-index: -1;
+}
+
+/* Crystal navbar */
+.app .navbar {
+  background: rgba(255, 255, 255, 0.58) !important;
+  backdrop-filter: blur(28px) saturate(190%);
+  -webkit-backdrop-filter: blur(28px) saturate(190%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.75);
+  box-shadow: 0 8px 30px rgba(35, 65, 100, 0.08);
+}
+
+/* Glass effect for statistics section */
+.app .stats {
+  background: rgba(255, 255, 255, 0.24) !important;
+  backdrop-filter: blur(20px) saturate(170%);
+  -webkit-backdrop-filter: blur(20px) saturate(170%);
+  border-top: 1px solid rgba(255, 255, 255, 0.55);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.55);
+}
+
+/* Glass CTA */
+.app .cta {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.58),
+    rgba(225, 245, 255, 0.38)
+  ) !important;
+
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+
+  border: 1px solid rgba(255, 255, 255, 0.75);
+}
+
+/* Crystal buttons */
+.app .hero .primary-btn,
+.app .hero .secondary-btn {
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.65),
+    0 6px 20px rgba(35, 90, 130, 0.13);
+}
+
+/* Hover reflection */
+.app .floating-card,
+.app .step-card,
+.app .feature-list {
+  transition:
+    transform 0.35s ease,
+    box-shadow 0.35s ease,
+    border-color 0.35s ease;
+}
+
+.app .floating-card:hover,
+.app .step-card:hover,
+.app .feature-list:hover {
+  transform: translateY(-7px);
+  border-color: rgba(255, 255, 255, 0.98);
+
+  box-shadow:
+    0 15px 40px rgba(30, 90, 130, 0.15),
+    inset 0 1px 2px white,
+    0 0 22px rgba(100, 200, 220, 0.16);
+}
+
+/* Login modal remains readable and above the water */
+.app .modal-overlay {
+  z-index: 10;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app .floating-card,
+  .app .step-card,
+  .app .feature-list {
+    transition: none;
+  }
+}
+/* =====================================
+   TROVIO - VISIBLE APPLE CRYSTAL GLASS
+   ===================================== */
+
+/* Navbar glass */
+.app .navbar {
+  background: rgba(255, 255, 255, 0.32) !important;
+  backdrop-filter: blur(30px) saturate(200%) !important;
+  -webkit-backdrop-filter: blur(30px) saturate(200%) !important;
+
+  border: 1px solid rgba(255, 255, 255, 0.75) !important;
+  border-radius: 0 0 22px 22px;
+
+  box-shadow:
+    0 8px 35px rgba(20, 50, 90, 0.12),
+    inset 0 1px 2px rgba(255, 255, 255, 0.95) !important;
+
+  position: relative;
+  z-index: 5;
+}
+
+/* Floating glass cards */
+.app .floating-card {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.48),
+    rgba(255, 255, 255, 0.18)
+  ) !important;
+
+  backdrop-filter: blur(25px) saturate(220%) !important;
+  -webkit-backdrop-filter: blur(25px) saturate(220%) !important;
+
+  border: 1px solid rgba(255, 255, 255, 0.85) !important;
+  border-radius: 20px !important;
+
+  box-shadow:
+    0 15px 40px rgba(20, 60, 100, 0.16),
+    inset 0 1px 2px rgba(255, 255, 255, 0.95),
+    inset 0 -2px 5px rgba(120, 200, 230, 0.18) !important;
+}
+
+/* Process cards */
+.app .step-card {
+  background: rgba(255, 255, 255, 0.35) !important;
+
+  backdrop-filter: blur(24px) saturate(190%) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(190%) !important;
+
+  border: 1px solid rgba(255, 255, 255, 0.8) !important;
+  border-radius: 22px !important;
+
+  box-shadow:
+    0 12px 35px rgba(30, 65, 100, 0.12),
+    inset 0 1px 2px white !important;
+}
+
+/* Feature list glass */
+.app .feature-list {
+  background: rgba(255, 255, 255, 0.35) !important;
+
+  backdrop-filter: blur(25px) saturate(190%) !important;
+  -webkit-backdrop-filter: blur(25px) saturate(190%) !important;
+
+  border: 1px solid rgba(255, 255, 255, 0.8) !important;
+  border-radius: 22px !important;
+
+  box-shadow:
+    0 12px 35px rgba(30, 65, 100, 0.12),
+    inset 0 1px 2px white !important;
+}
+
+/* Glass announcement label */
+.app .announcement,
+.app .match-badge,
+.app .visual-caption {
+  background: rgba(255, 255, 255, 0.35) !important;
+  backdrop-filter: blur(22px) saturate(190%) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(190%) !important;
+
+  border: 1px solid rgba(255, 255, 255, 0.85) !important;
+  box-shadow:
+    0 8px 25px rgba(30, 65, 100, 0.10),
+    inset 0 1px 2px white !important;
+}
+
+/* Glass CTA */
+.app .cta {
+  background: rgba(255, 255, 255, 0.25) !important;
+  backdrop-filter: blur(25px) saturate(190%) !important;
+  -webkit-backdrop-filter: blur(25px) saturate(190%) !important;
+}
+
+/* Glossy glass reflection */
+.app .floating-card::after,
+.app .step-card::after,
+.app .feature-list::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+
+  background: linear-gradient(
+    125deg,
+    rgba(255, 255, 255, 0.48),
+    transparent 38%,
+    transparent 75%,
+    rgba(255, 255, 255, 0.16)
+  );
+
+  box-shadow: inset 0 1px 1px rgba(255,255,255,0.9);
+}
+
+/* Glass hover */
+.app .floating-card:hover,
+.app .step-card:hover,
+.app .feature-list:hover {
+  transform: translateY(-6px);
+  box-shadow:
+    0 20px 45px rgba(20, 70, 110, 0.18),
+    inset 0 1px 2px white !important;
+}
+
+/* Keep text readable */
+.app .floating-card,
+.app .step-card,
+.app .feature-list {
+  color: #20243b;
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .app .floating-card,
+  .app .step-card,
+  .app .feature-list {
+    transition: none;
+  }
+}
+/* ==================================================
+   TROVIO - WEBSITE-WIDE APPLE LIQUID GLASS
+   Applies throughout the complete landing page
+   ================================================== */
+
+/* Keep the animated water behind the entire website */
+.app {
+  position: relative;
+  isolation: isolate;
+}
+
+.app .water-fill {
+  z-index: 0 !important;
+  pointer-events: none;
+}
+
+.app > main,
+.app > .navbar,
+.app > footer {
+  position: relative;
+  z-index: 1;
+}
+
+.app > main {
+  background: transparent !important;
+}
+
+/* Common crystal glass appearance */
+.app > main > section {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.42),
+    rgba(255, 255, 255, 0.19) 50%,
+    rgba(225, 245, 255, 0.32)
+  ) !important;
+
+  backdrop-filter: blur(22px) saturate(180%);
+  -webkit-backdrop-filter: blur(22px) saturate(180%);
+
+  border: 1px solid rgba(255, 255, 255, 0.68);
+
+  box-shadow:
+    0 12px 40px rgba(24, 61, 100, 0.09),
+    inset 0 1px 2px rgba(255, 255, 255, 0.9),
+    inset 0 -1px 2px rgba(150, 205, 230, 0.2);
+}
+
+/* HERO */
+.app > main > .hero {
+  margin: 22px 3%;
+  border-radius: 32px;
+  padding: 65px 6%;
+}
+
+/* STATS - each of the four blocks gets glass */
+.app > main > .stats {
+  margin: 35px 3%;
+  padding: 25px;
+  border-radius: 28px;
+  background: rgba(255, 255, 255, 0.19) !important;
+}
+
+.app .stats > div {
+  background: rgba(255, 255, 255, 0.38);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  border-radius: 20px;
+  padding: 22px 14px;
+
+  box-shadow:
+    0 8px 25px rgba(30, 70, 110, 0.09),
+    inset 0 1px 2px white;
+}
+
+/* HOW TROVIO WORKS */
+.app > main > .section {
+  margin: 35px 3%;
+  padding: 55px 5%;
+  border-radius: 32px;
+}
+
+.app .steps-grid {
+  gap: 22px;
+}
+
+.app .step-card {
+  position: relative;
+  overflow: hidden;
+
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.65),
+    rgba(255, 255, 255, 0.28)
+  ) !important;
+
+  backdrop-filter: blur(25px) saturate(190%);
+  -webkit-backdrop-filter: blur(25px) saturate(190%);
+
+  border: 1px solid rgba(255, 255, 255, 0.82) !important;
+  border-radius: 23px !important;
+
+  box-shadow:
+    0 12px 32px rgba(25, 70, 110, 0.12),
+    inset 0 1px 2px white;
+}
+
+/* FEATURE SECTION */
+.app > main > .feature-section {
+  margin: 35px 3%;
+  padding: 55px 5%;
+  border-radius: 32px;
+}
+
+.app .feature-list {
+  background: rgba(255, 255, 255, 0.32) !important;
+
+  backdrop-filter: blur(25px) saturate(190%);
+  -webkit-backdrop-filter: blur(25px) saturate(190%);
+
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: 25px;
+
+  box-shadow:
+    0 12px 35px rgba(25, 70, 110, 0.12),
+    inset 0 1px 2px white;
+}
+
+/* Individual feature rows */
+.app .feature-item {
+  background: rgba(255, 255, 255, 0.28);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  border-radius: 15px;
+  margin: 8px 0;
+  padding: 17px;
+
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+/* FINAL CALL TO ACTION */
+.app > main > .cta {
+  margin: 35px 3% 45px;
+  padding: 65px 5%;
+  border-radius: 32px;
+
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.52),
+    rgba(225, 245, 255, 0.26)
+  ) !important;
+}
+
+/* NAVBAR */
+.app > .navbar {
+  background: rgba(255, 255, 255, 0.48) !important;
+  backdrop-filter: blur(30px) saturate(200%);
+  -webkit-backdrop-filter: blur(30px) saturate(200%);
+
+  border-bottom: 1px solid rgba(255, 255, 255, 0.8);
+  box-shadow: 0 8px 30px rgba(25, 60, 100, 0.10);
+}
+
+/* HERO FLOATING GLASS CARDS */
+.app .floating-card {
+  background: rgba(255, 255, 255, 0.48) !important;
+  backdrop-filter: blur(25px) saturate(200%);
+  -webkit-backdrop-filter: blur(25px) saturate(200%);
+
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  border-radius: 20px;
+}
+
+/* GLASS BUTTONS */
+.app .primary-btn,
+.app .secondary-btn,
+.app .cta-btn {
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  box-shadow:
+    inset 0 1px 2px rgba(255, 255, 255, 0.7),
+    0 8px 22px rgba(25, 65, 110, 0.13);
+
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.app .primary-btn:hover,
+.app .secondary-btn:hover,
+.app .cta-btn:hover {
+  transform: translateY(-3px);
+  box-shadow:
+    inset 0 1px 2px white,
+    0 14px 30px rgba(25, 65, 110, 0.18);
+}
+
+/* CRYSTAL REFLECTION */
+.app .step-card::after,
+.app .feature-item::after,
+.app .stats > div::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+
+  background: linear-gradient(
+    125deg,
+    rgba(255, 255, 255, 0.36),
+    transparent 42%,
+    transparent 75%,
+    rgba(255, 255, 255, 0.14)
+  );
+
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.8);
+}
+
+/* KEEP TEXT CLEAR */
+.app > main > section,
+.app > main > section h1,
+.app > main > section h2,
+.app > main > section h3,
+.app > main > section p {
+  color: #20243b;
+}
+
+/* MOBILE RESPONSIVENESS */
+@media (max-width: 768px) {
+  .app > main > .hero,
+  .app > main > .section,
+  .app > main > .feature-section,
+  .app > main > .cta {
+    margin: 18px 3%;
+    padding: 35px 5%;
+    border-radius: 24px;
+  }
+
+  .app > main > .stats {
+    margin: 20px 3%;
+    padding: 15px;
+  }
+
+  .app .stats > div {
+    padding: 16px 10px;
+  }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .app .primary-btn,
+  .app .secondary-btn,
+  .app .cta-btn {
+    transition: none;
+  }
+}
+/* ==========================================
+   CONTRAST LIQUID GLASS THEME
+   ========================================== */
+
+/* BACKGROUND */
+
+html, body, #root {
+  min-height: 100%;
+}
+
+body {
+  background:
+    radial-gradient(circle at 10% 15%, #536ee8 0%, transparent 38%),
+    radial-gradient(circle at 90% 20%, #9957d9 0%, transparent 38%),
+    radial-gradient(circle at 50% 100%, #168baf 0%, transparent 42%),
+    linear-gradient(135deg, #101d43, #202b5b, #132d49) !important;
+
+  background-attachment: fixed !important;
+}
+
+/* MAIN GLASS PANELS */
+
+[class*="dashboard"],
+[class*="Dashboard"],
+[class*="content"],
+[class*="Content"],
+[class*="card"],
+[class*="Card"],
+[class*="panel"],
+[class*="Panel"],
+[class*="section"],
+[class*="Section"] {
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(255,255,255,0.62),
+      rgba(220,235,255,0.36)
+    ) !important;
+
+  backdrop-filter: blur(32px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(32px) saturate(180%) !important;
+
+  border: 1px solid rgba(255,255,255,0.8) !important;
+
+  box-shadow:
+    0 12px 35px rgba(0,0,0,0.15),
+    inset 0 1px 2px rgba(255,255,255,0.95) !important;
+}
+
+/* SIDEBAR */
+
+[class*="sidebar"],
+[class*="Sidebar"] {
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(235,245,255,0.55),
+      rgba(190,215,255,0.32)
+    ) !important;
+
+  backdrop-filter: blur(38px) saturate(190%) !important;
+  -webkit-backdrop-filter: blur(38px) saturate(190%) !important;
+
+  border: 1px solid rgba(255,255,255,0.85) !important;
+}
+
+/* CARDS */
+
+[class*="card"],
+[class*="Card"] {
+  border-radius: 20px !important;
+  transition: all 0.3s ease !important;
+}
+
+[class*="card"]:hover,
+[class*="Card"]:hover {
+  background-color: rgba(255,255,255,0.72) !important;
+  transform: translateY(-3px);
+}
+
+/* TEXT VISIBILITY */
+
+[class*="dashboard"],
+[class*="Dashboard"],
+[class*="content"],
+[class*="Content"],
+[class*="card"],
+[class*="Card"],
+[class*="sidebar"],
+[class*="Sidebar"] {
+  color: #17264b;
+}
+
+/* HEADINGS */
+
+[class*="dashboard"] h1,
+[class*="dashboard"] h2,
+[class*="Dashboard"] h1,
+[class*="Dashboard"] h2,
+[class*="card"] h3,
+[class*="Card"] h3 {
+  color: #101d43 !important;
+  font-weight: 800;
+}
+
+/* PARAGRAPHS AND LABELS */
+
+[class*="dashboard"] p,
+[class*="Dashboard"] p,
+[class*="card"] p,
+[class*="Card"] p {
+  color: #354568 !important;
+}
+
+/* INPUTS */
+
+input,
+textarea,
+select {
+  background: rgba(255,255,255,0.72) !important;
+  color: #17264b !important;
+  border: 1px solid rgba(255,255,255,0.95) !important;
+  backdrop-filter: blur(15px);
+}
+
+/* BUTTONS */
+
+button {
+  transition: all 0.3s ease !important;
+}
+
+button:hover {
+  filter: brightness(1.08);
+}
+
+/* LINKS */
+
+a {
+  color: #294caa;
+}
+
+/* SMOOTH SCROLL */
+
+html {
+  scroll-behavior: smooth;
+}
+/* ==========================================
+   LIQUID GLASS REFLECTION + FLOATING CARDS
+   ========================================== */
+
+/* Glass reflection on cards */
+
+[class*="card"],
+[class*="Card"] {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+/* Moving light reflection */
+
+[class*="card"]::before,
+[class*="Card"]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  background: linear-gradient(
+    115deg,
+    transparent 15%,
+    rgba(255,255,255,0.08) 30%,
+    rgba(255,255,255,0.55) 48%,
+    rgba(255,255,255,0.12) 58%,
+    transparent 75%
+  );
+
+  transform: translateX(-120%);
+  transition: transform 0.9s ease;
+
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Reflection moves on hover */
+
+[class*="card"]:hover::before,
+[class*="Card"]:hover::before {
+  transform: translateX(120%);
+}
+
+/* Keep card content above reflection */
+
+[class*="card"] > *,
+[class*="Card"] > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Gentle floating animation */
+
+@keyframes glassFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+/* Floating cards */
+
+[class*="card"],
+[class*="Card"] {
+  animation: glassFloat 5s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* Avoid animation while interacting */
+
+[class*="card"]:hover,
+[class*="Card"]:hover {
+  animation-play-state: paused;
+  transform: translateY(-7px);
+}
+
+/* Different animation delays */
+
+[class*="card"]:nth-child(2),
+[class*="Card"]:nth-child(2) {
+  animation-delay: 0.5s;
+}
+
+[class*="card"]:nth-child(3),
+[class*="Card"]:nth-child(3) {
+  animation-delay: 1s;
+}
+
+[class*="card"]:nth-child(4),
+[class*="Card"]:nth-child(4) {
+  animation-delay: 1.5s;
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  [class*="card"],
+  [class*="Card"] {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+/* ==========================================
+   LAVENDER PURPLE LIQUID GLASS THEME
+   ========================================== */
+
+/* 1. SOFT PURPLE BACKGROUND */
+
+html, body, #root {
+  min-height: 100%;
+}
+
+body {
+  background:
+    radial-gradient(
+      circle at 12% 15%,
+      rgba(193, 166, 255, 0.85),
+      transparent 38%
+    ),
+    radial-gradient(
+      circle at 85% 20%,
+      rgba(164, 184, 255, 0.75),
+      transparent 40%
+    ),
+    radial-gradient(
+      circle at 50% 95%,
+      rgba(220, 190, 255, 0.75),
+      transparent 42%
+    ),
+    linear-gradient(
+      135deg,
+      #e9e1ff,
+      #d9d4ff,
+      #e5eaff
+    ) !important;
+
+  background-attachment: fixed !important;
+}
+
+/* 2. MAIN GLASS CARDS */
+
+[class*="card"],
+[class*="Card"],
+[class*="panel"],
+[class*="Panel"],
+[class*="widget"],
+[class*="Widget"] {
+  background: linear-gradient(
+    135deg,
+    rgba(255,255,255,0.66),
+    rgba(218,205,255,0.42),
+    rgba(205,221,255,0.40)
+  ) !important;
+
+  backdrop-filter: blur(30px) saturate(170%) !important;
+  -webkit-backdrop-filter: blur(30px) saturate(170%) !important;
+
+  border: 1px solid rgba(255,255,255,0.85) !important;
+
+  box-shadow:
+    0 12px 35px rgba(104,82,165,0.13),
+    inset 0 1px 2px rgba(255,255,255,0.95) !important;
+
+  border-radius: 22px !important;
+}
+
+/* 3. LAVENDER GLASS SIDEBAR */
+
+[class*="sidebar"],
+[class*="Sidebar"] {
+  background: linear-gradient(
+    160deg,
+    rgba(239,231,255,0.78),
+    rgba(206,198,255,0.55),
+    rgba(220,230,255,0.65)
+  ) !important;
+
+  backdrop-filter: blur(35px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(35px) saturate(180%) !important;
+
+  border: 1px solid rgba(255,255,255,0.9) !important;
+
+  box-shadow: 0 10px 35px rgba(90,75,150,0.12) !important;
+}
+
+/* 4. MAKE TEXT READABLE */
+
+[class*="dashboard"],
+[class*="Dashboard"],
+[class*="sidebar"],
+[class*="Sidebar"],
+[class*="card"],
+[class*="Card"],
+[class*="panel"],
+[class*="Panel"] {
+  color: #25234a !important;
+}
+
+[class*="dashboard"] p,
+[class*="Dashboard"] p,
+[class*="sidebar"] p,
+[class*="Sidebar"] p,
+[class*="card"] p,
+[class*="Card"] p {
+  color: #454365 !important;
+}
+
+/* Headings */
+
+[class*="dashboard"] h1,
+[class*="dashboard"] h2,
+[class*="dashboard"] h3,
+[class*="Dashboard"] h1,
+[class*="Dashboard"] h2,
+[class*="Dashboard"] h3,
+[class*="card"] h1,
+[class*="card"] h2,
+[class*="card"] h3 {
+  color: #242044 !important;
+}
+
+/* 5. BLUE ACTIVE SIDEBAR BAR */
+
+[class*="sidebar"] a.active,
+[class*="Sidebar"] a.active,
+[class*="sidebar"] button.active,
+[class*="Sidebar"] button.active,
+[class*="sidebar"] [aria-current="page"],
+[class*="Sidebar"] [aria-current="page"],
+[class*="sidebar"] [class*="active"],
+[class*="Sidebar"] [class*="active"] {
+  background: linear-gradient(
+    110deg,
+    #647ff0,
+    #8299f8
+  ) !important;
+
+  color: #ffffff !important;
+
+  border-radius: 13px !important;
+
+  box-shadow:
+    0 5px 18px rgba(91,115,220,0.28) !important;
+}
+
+/* Active bar text and icons */
+
+[class*="sidebar"] .active *,
+[class*="Sidebar"] .active *,
+[class*="sidebar"] [aria-current="page"] *,
+[class*="Sidebar"] [aria-current="page"] * {
+  color: #ffffff !important;
+}
+
+/* 6. BUTTONS */
+
+button {
+  transition: all 0.3s ease !important;
+}
+
+button:hover {
+  filter: brightness(1.06);
+}
+
+/* 7. INPUT FIELDS */
+
+input,
+textarea,
+select {
+  background: rgba(255,255,255,0.72) !important;
+  color: #25234a !important;
+  border: 1px solid rgba(174,160,230,0.45) !important;
+}
+
+/* 8. FLOATING GLASS CARDS */
+
+@keyframes lavenderFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+[class*="card"],
+[class*="Card"] {
+  animation: lavenderFloat 6s ease-in-out infinite;
+  transition: transform 0.3s ease !important;
+}
+
+/* Remove previous moving shine effect */
+
+[class*="card"]::before,
+[class*="Card"]::before {
+  content: none !important;
+}
+
+[class*="card"]:hover,
+[class*="Card"]:hover {
+  animation-play-state: paused;
+  transform: translateY(-5px);
+}
+
+/* 9. ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+  [class*="card"],
+  [class*="Card"] {
+    animation: none !important;
+  }
+}
+/* ==========================================
+   FINAL REFINEMENT - SOFT CURVED GLASS
+   ========================================== */
+
+/* 1. REMOVE GLASS FROM LOGIN PAGES */
+
+[class*="login"],
+[class*="Login"],
+[class*="auth"],
+[class*="Auth"] {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  animation: none !important;
+  transform: none !important;
+}
+
+/* Restore original-looking login surfaces */
+
+[class*="login"] [class*="card"],
+[class*="Login"] [class*="Card"],
+[class*="auth"] [class*="card"],
+[class*="Auth"] [class*="Card"] {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  animation: none !important;
+  box-shadow: none !important;
+  border: none !important;
+}
+
+/* 2. SOFTER CURVED DASHBOARD CARDS */
+
+[class*="card"],
+[class*="Card"],
+[class*="panel"],
+[class*="Panel"] {
+  border-radius: 30px !important;
+
+  background: linear-gradient(
+    145deg,
+    rgba(255,255,255,0.58),
+    rgba(220,210,255,0.38),
+    rgba(205,220,255,0.42)
+  ) !important;
+
+  border: 1px solid rgba(255,255,255,0.7) !important;
+
+  box-shadow:
+    0 10px 30px rgba(105,85,165,0.10),
+    inset 0 1px 2px rgba(255,255,255,0.85) !important;
+}
+
+/* 3. SMOOTHER CURVED CONTAINERS */
+
+[class*="section"],
+[class*="Section"],
+[class*="content"],
+[class*="Content"] {
+  border-radius: 28px;
+}
+
+/* 4. TEXT VISIBILITY */
+
+[class*="dashboard"],
+[class*="Dashboard"],
+[class*="card"],
+[class*="Card"],
+[class*="panel"],
+[class*="Panel"] {
+  color: #282448 !important;
+}
+
+[class*="dashboard"] small,
+[class*="Dashboard"] small,
+[class*="card"] small,
+[class*="Card"] small {
+  color: #565174 !important;
+}
+
+/* 5. CURVED INPUTS */
+
+input,
+textarea,
+select {
+  border-radius: 14px !important;
+}
+
+/* 6. SMOOTH HOVER */
+
+[class*="card"]:hover,
+[class*="Card"]:hover {
+  border-radius: 32px !important;
+  transform: translateY(-4px);
+}
+
+/* 7. LOGIN PAGES - NO FLOATING */
+
+[class*="login"] *,
+[class*="Login"] *,
+[class*="auth"] *,
+[class*="Auth"] * {
+  animation: none !important;
 }
