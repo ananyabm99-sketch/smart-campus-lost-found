@@ -40,3 +40,14 @@ result = match_reports(lost_report, found_report)
 
 for key, value in result.items():
     print(f"{key}: {value}")
+# Test 3: Two different photographs of water bottles
+found_report["photo"] = "ai-matching/sample_images/water_bottle_2.png"
+found_report["item_name"] = "Water Bottle"
+found_report["category"] = "Electronics"
+found_report["description"] = "Lavender reusable water bottle"
+
+print("\nTEST 3: Different water bottle photographs")
+result = match_reports(lost_report, found_report)
+
+for key, value in result.items():
+    print(f"{key}: {value}")
