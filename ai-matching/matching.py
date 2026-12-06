@@ -3,6 +3,7 @@ from datetime import datetime
 from pathlib import Path
 
 import torch
+import cv2
 from PIL import Image
 from transformers import CLIPModel, CLIPProcessor
 from sentence_transformers import SentenceTransformer
@@ -172,4 +173,31 @@ def match_reports(lost_report, found_report):
         "combined_score": round(final_score, 4),
         "decision": decision
     }
+def compare_image_features(lost_photo, found_photo):
+    """Compare distinctive visual features using OpenCV SIFT."""
 
+    image1 = cv2.imread(str(lost_photo), cv2.IMREAD_GRAYSCALE)
+    image2 = cv2.imread(str(found_photo), cv2.IMREAD_GRAYSCALE)
+
+    if image1 is None or image2 is None:
+        raise ValueError("Could not load one or both images.")
+
+    sift = cv2.SIFT_create()
+
+    keypoints1, descriptors1 = sift.detectAndCompute(image1, None)
+    keypoints2, descriptors2 = sift.detectAndCompute(image2, None)
+
+    if descriptors1 is None or descriptors2 is None:
+        return 0.0
+
+    matcher = cv2.BFMatcher()
+    matches = matcher.knnMatch(descriptors1, descriptors2, k=2)
+
+    good_matches = [
+        m for m, n in matches
+        if m.distance < 0.75 * n.distance
+    ]
+
+    return len(good_matches) / max(
+        1, min(len(keypoints1), len(keypoints2))
+    )
