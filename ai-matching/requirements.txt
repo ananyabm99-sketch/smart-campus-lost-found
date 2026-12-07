@@ -9,3 +9,4 @@ pillow
 numpy
 scikit-learn
 python-dotenv
+opencv-python

@@ -103,12 +103,15 @@ def compare_location(lost_location, found_location):
 
     return 0.0
 
-
-
 def match_reports(lost_report, found_report):
     """Compare a lost report with a found report."""
 
     image_score = compare_images(
+        lost_report["photo"],
+        found_report["photo"]
+    )
+
+    sift_score = compare_image_features(
         lost_report["photo"],
         found_report["photo"]
     )
@@ -146,11 +149,12 @@ def match_reports(lost_report, found_report):
     )
 
     final_score = (
-        image_score * 0.45 +
+        image_score * 0.40 +
+        sift_score * 0.10 +
         text_score * 0.35 +
         category_score * 0.10 +
-        time_score * 0.05 +
-        location_score * 0.05
+        time_score * 0.025 +
+        location_score * 0.025
     )
 
     if category_score == 0.0:
@@ -166,6 +170,7 @@ def match_reports(lost_report, found_report):
 
     return {
         "image_score": round(image_score, 4),
+        "sift_score": round(sift_score, 4),
         "description_score": round(text_score, 4),
         "category_score": round(category_score, 4),
         "time_score": round(time_score, 4),
@@ -173,6 +178,8 @@ def match_reports(lost_report, found_report):
         "combined_score": round(final_score, 4),
         "decision": decision
     }
+
+
 def compare_image_features(lost_photo, found_photo):
     """Compare distinctive visual features using OpenCV SIFT."""
 
