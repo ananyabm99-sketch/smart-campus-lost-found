@@ -156,18 +156,19 @@ def match_reports(lost_report, found_report):
         time_score * 0.025 +
         location_score * 0.025
     )
-
     if category_score == 0.0:
         decision = "UNLIKELY MATCH"
     elif image_score < 0.30 and text_score < 0.40:
         decision = "UNLIKELY MATCH"
+    elif sift_score < 0.05 and final_score >= 0.75:
+        decision = "NEEDS VERIFICATION"
     elif final_score >= 0.75:
         decision = "POTENTIAL MATCH"
     elif final_score >= 0.50:
         decision = "NEEDS VERIFICATION"
     else:
         decision = "UNLIKELY MATCH"
-
+    
     return {
         "image_score": round(image_score, 4),
         "sift_score": round(sift_score, 4),
